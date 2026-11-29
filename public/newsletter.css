@@ -1971,17 +1971,13 @@ body { margin: 0; }
   padding: 28px 0;
   border: 0;
   border-radius: 0;
-  background: transparent !important;
+  background: transparent;
   box-shadow: none;
   scroll-margin-top: 58px;
 }
 .newsletter-page#newsletter-welcome {
-  background: linear-gradient(145deg, #fff8ed 0%, #f7ddb0 68%, #e7aa63 100%) !important;
-  border-top: 6px solid #a84f2d;
+  border-top: 6px solid var(--preview-accent);
   padding: 34px 24px 30px;
-}
-.newsletter-page#newsletter-welcome .newsletter-page-header h1 {
-  color: #5b301e;
 }
 .newsletter-page + .newsletter-page {
   border-top: 1px solid var(--preview-border);
