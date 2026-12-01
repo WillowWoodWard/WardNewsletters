@@ -4,94 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-    <title>Willow Wood Ward - December 2026</title>
-    <style>
-      html,
-      body,
-      iframe {
-        width: 100%;
-        min-height: 100%;
-        margin: 0;
-        border: 0;
-      }
-
-      body {
-        min-height: 100vh;
-        font: 16px/1.5 system-ui, sans-serif;
-        color: #27364d;
-        background: #f8fbff;
-      }
-
-      #status {
-        padding: 24px;
-      }
-
-      iframe {
-        display: block;
-        min-height: 100vh;
-      }
-    </style>
+    <meta http-equiv="refresh" content="0;url=https://willowwoodward.github.io/WardNewsletters/n/790a9add8db2447ea854c6dd3d7700ce/" />
+    <title>Redirecting to the latest newsletter</title>
   </head>
   <body>
-    <p id="status" role="status">Loading the latest December newsletter...</p>
-    <iframe title="December 2026 ward newsletter" hidden></iframe>
+    <p>
+      Redirecting to the latest newsletter.
+      <a href="https://willowwoodward.github.io/WardNewsletters/n/790a9add8db2447ea854c6dd3d7700ce/">
+        Continue if you are not redirected automatically.
+      </a>
+    </p>
     <script>
-      const status = document.querySelector('#status')
-      const newsletterFrame = document.querySelector('iframe')
-
-      async function loadLatestDecemberNewsletter() {
-        try {
-          const response = await fetch(`../../newsletters.json?refresh=${Date.now()}`, {
-            cache: 'no-store',
-          })
-          if (!response.ok) {
-            throw new Error('Could not load the newsletter archive.')
-          }
-
-          const newsletters = await response.json()
-          const decemberNewsletter = newsletters.find(
-            (newsletter) => newsletter.periodKey === '2026-12' && !newsletter.isComingSoon,
-          )
-          if (!decemberNewsletter?.url) {
-            throw new Error('The December newsletter is not published yet.')
-          }
-
-          const newsletterUrl = new URL(decemberNewsletter.url, window.location.href)
-          const siteBase = new URL('../../', window.location.href)
-          const newsletterPathPrefix = new URL('n/', siteBase).pathname
-          if (
-            newsletterUrl.origin !== window.location.origin ||
-            !newsletterUrl.pathname.startsWith(newsletterPathPrefix)
-          ) {
-            throw new Error('The published newsletter link is not valid.')
-          }
-
-          newsletterFrame.addEventListener('load', () => {
-            newsletterFrame.hidden = false
-            status.hidden = true
-
-            const resizeFrame = () => {
-              const document = newsletterFrame.contentDocument
-              if (document) {
-                newsletterFrame.style.height = `${Math.max(
-                  document.documentElement.scrollHeight,
-                  window.innerHeight,
-                )}px`
-              }
-            }
-
-            resizeFrame()
-            newsletterFrame.contentWindow?.addEventListener('resize', resizeFrame)
-          }, { once: true })
-          newsletterFrame.src = newsletterUrl.href
-        } catch (error) {
-          status.textContent = error instanceof Error
-            ? error.message
-            : 'Could not load the latest December newsletter.'
-        }
-      }
-
-      void loadLatestDecemberNewsletter()
+      window.location.replace('https://willowwoodward.github.io/WardNewsletters/n/790a9add8db2447ea854c6dd3d7700ce/')
     </script>
   </body>
 </html>
